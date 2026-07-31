@@ -7,3 +7,26 @@ logs/
 .trading-scripts/.hl_config
 trading-scripts/config/.hl_config
 
+# >>> sops-env managed block >>>
+# Never commit plaintext environment secrets.
+**/env
+**/env.*
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+
+# Keep templates and SOPS-encrypted counterparts trackable.
+!**/env.example
+!**/env.*.example
+!**/.env.example
+!**/.env.*.example
+!**/*.env.example
+!**/*.env.*.example
+!**/env.sops
+!**/env.*.sops
+!**/.env.sops
+!**/.env.*.sops
+!**/*.env.sops
+!**/*.env.*.sops
+# <<< sops-env managed block <<<
