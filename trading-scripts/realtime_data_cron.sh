@@ -5,6 +5,6 @@
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 while true; do
-    cd "$SCRIPT_DIR" && .venv/bin/python generate_realtime_data.py > /dev/null 2>&1
+    cd "$SCRIPT_DIR" && "${PYTHON_BIN:-.venv/bin/python}" generate_realtime_data.py > /dev/null
     sleep 30
 done

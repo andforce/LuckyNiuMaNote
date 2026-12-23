@@ -30,3 +30,7 @@ trading-scripts/config/.hl_config
 !**/*.env.sops
 !**/*.env.*.sops
 # <<< sops-env managed block <<<
+
+# Docker migration secrets and archives
+/secrets/
+/luckyniuma*.tar.gz

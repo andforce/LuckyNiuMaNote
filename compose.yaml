@@ -1,0 +1,24 @@
+name: luckyniuma
+services:
+  backend:
+    image: luckyniuma:20261223
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SITE_PORT:-3000}:3000"
+    environment:
+      TRUST_PROXY: "1"
+      SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:-https://luckyniuma.com}
+      ENABLE_TRADING: "false"
+    volumes:
+      - logs:/app/logs
+      - trading-state:/app/memory/trading
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  logs:
+  trading-state:

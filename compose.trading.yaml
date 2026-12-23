@@ -1,0 +1,12 @@
+# Only use after stopping the original traders and restoring their state.
+services:
+  backend:
+    environment:
+      ENABLE_TRADING: "true"
+    volumes:
+      - type: bind
+        source: ./secrets/.hl_config
+        target: /app/trading-scripts/config/.hl_config
+        read_only: true
+        bind:
+          create_host_path: false

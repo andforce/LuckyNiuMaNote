@@ -102,7 +102,35 @@ logs/*.log（交易机器人运行状态）
 
 ## 部署
 
-### 网站
+### 生产环境
+
+| 项目 | 配置 |
+|------|------|
+| 正式域名 | [luckyniuma.com](https://luckyniuma.com) |
+| 服务器 | 云悠 · Ubuntu · `70.39.203.218` |
+| SSH 登录 | `ssh root@70.39.203.218` |
+| 部署目录 | `/root/LuckyNiuMaNote` |
+| 网站后端 | systemd 管理的 [luckyniuma-backend.service](infra/luckyniuma-backend.service)，以 `root` 运行 |
+| 反向代理 | Nginx 接收 HTTPS 请求并转发到 `127.0.0.1:3000` |
+
+截至 2026-12-23，`www.luckyniuma.com` 尚未配置 DNS 解析，请使用上面的正式域名。
+
+> [部署文档](DEPLOY.md) 和 [部署脚本](deploy.sh) 仍使用旧路径 `/home/ubuntu/LuckyNiuMaNote`。在生产服务器上执行前，请将相关路径改为 `/root/LuckyNiuMaNote`。
+
+### Docker 迁移
+
+镜像包含 Express、构建好的前端、实时数据任务和线上使用的四个策略。默认只启动网站和实时数据任务，无需钱包。宿主机的 Nginx 继续反代到 `127.0.0.1:3000`。
+
+```bash
+# 在仓库根目录从源码构建并启动
+docker compose up -d --build
+docker compose ps
+curl -fsS http://127.0.0.1:3000/api/traders-status
+```
+
+已有服务占用 3000 端口时，可用 `SITE_PORT=13000 docker compose up -d --build` 试运行。离线导入、状态恢复、实盘切换和回退步骤见 [Docker 迁移指南](DOCKER.md)。
+
+### 本地运行网站
 
 ```bash
 npm install
@@ -168,9 +196,9 @@ python trading-scripts/scripts/hl_trade.py orders
 |----|------|
 | 前端 | 原生 HTML/CSS/JS（零框架依赖） |
 | 后端 | Node.js + Express 5 |
-| 部署 | AWS |
+| 部署 | 云悠服务器（Ubuntu + Nginx） |
 | 交易脚本 | Python 3.12 + hyperliquid-python-sdk |
-| 进程管理 | PM2 |
+| 进程管理 | systemd（网站后端）、PM2（交易机器人） |
 | 钱包 | eth-account（以太坊兼容） |
 
 ## 参考
